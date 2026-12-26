@@ -117,7 +117,7 @@ await runBot({
     const lateWindow = slot - firstSlot > 205000;
     const flatten = slot - firstSlot > 212000;
 
-    // Exits first.
+    // Exits first, so a flatten/stop is never crowded out by new buys.
     for (const [mint, holding] of state.positions) {
       if (pendingSell.has(mint) || holding.token_amount === 0n) continue;
       const curve = state.curves.get(mint);
